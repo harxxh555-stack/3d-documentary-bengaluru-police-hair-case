@@ -16,7 +16,7 @@ def patch(s, cam, name, n, args, step=1, f0=1):
             c = wcv(s, cam, Vector((x, 2.1 - .06, 2.02))); cx, cy = c.x * W, (1 - c.y) * H
             if not (-hw < cx < W + hw and -hw < cy < H + hw): continue
             x0, x1, y0, y1 = max(0, cx - hw), min(W, cx + hw), max(0, cy - hw), min(H, cy + hw); r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / W, x1 / W, 1 - y1 / H, 1 - y0 / H; r.image_settings.file_format = 'PNG'; r.filepath = tmp; bpy.ops.render.render(write_still=True)
-            m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).rounded_rectangle((x0 + 5, y0 + 5, x1 - 6, y1 - 6), 8, fill=255); im.paste(Image.open(tmp).convert('RGB'), (0, 0), m.filter(ImageFilter.GaussianBlur(1.6)))
+            m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).rounded_rectangle((x0 + 5 if x0 > 0 else -20, y0 + 5 if y0 > 0 else -20, x1 - 6 if x1 < W else W + 20, y1 - 6 if y1 < H else H + 20), 8, fill=255); im.paste(Image.open(tmp).convert('RGB'), (0, 0), m.filter(ImageFilter.GaussianBlur(1.6)))
         im.save(p, quality=96); open(k + '.ok', 'w').close(); print('PF', f, flush=True)
     print('PATCHED', name)
 go.__globals__['render_shot'] = patch; exec(_t[i:])
