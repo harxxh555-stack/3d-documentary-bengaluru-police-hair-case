@@ -1,0 +1,3 @@
+#!/bin/bash
+# contact sheet of probe frames: sheet.sh out.jpg T1 T4 ...
+cd /home/user/projecttrain/renders/frames; o=$1; shift; l=(); for s in "$@"; do l+=(probe_$s/*.jpg); done; montage ${l[@]} -resize 420x -tile 6x -geometry +4+4 ../../qc/$o

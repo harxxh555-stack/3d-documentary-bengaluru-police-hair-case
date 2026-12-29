@@ -1,0 +1,38 @@
+# Only the work itself is saved: scripts, notes, titles, thumbnails.
+# Renders, videos, audio, downloaded models/textures and reference clips stay on the machine.
+*
+!*/
+!.gitignore
+!*.py
+!*.sh
+!*.md
+!/project*/output/*thumbnail*.jpg
+!/project*/output/upload/*.jpg
+!/project/audio/vo/*.json
+!/project/renders/timeline.json
+!/projectpedal/assets/font/*.ttf
+!/projectpedal/assets/font/LICENSE_FONT
+
+# never
+.env*
+*.pem
+*.key
+__pycache__/
+logs/
+renders*/
+!/project/renders/
+qc/
+ref/
+reference/
+frames/
+audit/
+backup*/
+*bak*
+old/
+prev_*/
+/project/assets/mh/
+/projectfail/assets/gls_src/
+/projectpedal/assets/font/package/
+# one-off sound downloaders (they read local session files)
+get_es.py
+dl.py

@@ -1,0 +1,3 @@
+#!/bin/bash
+# runs once a lane is done: after.sh LANELOG CMD...
+cd /home/user/projectgeyser/scripts; export PYTHONHASHSEED=0; until grep -q LANE-END "$1"; do sleep 10; done; shift; "$@"
