@@ -123,7 +123,7 @@ def kitchen(front=False, door=True, light=1.0, props=True, stv=True, lit=True, c
     dx0, dx1, dh = .42, 1.22, 2.02                                                                       # doorway in the back wall
     for x0, x1, z0, z1 in ((X0, dx0, 0, CEIL), (dx1, X1, 0, CEIL), (dx0, dx1, dh, CEIL)): C.box('wb', (x1 - x0, t, z1 - z0), ((x0 + x1) / 2, Y1 + t / 2, (z0 + z1) / 2), M['wall'], coll)
     for x in (dx0, dx1): C.box('dfr', (.07, .16, dh + .04), (x, Y1 + .02, dh / 2), M['door'], coll, bevel=.008)
-    C.box('dft', (dx1 - dx0 + .07, .16, .07), ((dx0 + dx1) / 2, Y1 + .02, dh), M['door'], coll, bevel=.008); C.box('hal', (3.4, .05, 2.7), (.8, Y1 + 1.8, 1.3), C.mat('k_hall', (.70, .36, .16), rough=.8), coll); C.box('hfl', (3.4, 1.9, .05), (.8, Y1 + .95, -.03), C.mat('k_hfl', (.30, .20, .13), rough=.35), coll); C.area('hla', (.8, Y1 + 1.0, 2.4), .7, 30 * light, color=(1, .76, .48), target=(.8, Y1 + 1.4, .6))
+    C.box('dft', (dx1 - dx0 + .078, .168, .078), ((dx0 + dx1) / 2, Y1 + .02, dh), M['door'], coll, bevel=.008); C.box('hal', (3.4, .05, 2.7), (.8, Y1 + 1.8, 1.3), C.mat('k_hall', (.70, .36, .16), rough=.8), coll); C.box('hfl', (3.4, 1.9, .05), (.8, Y1 + .95, -.03), C.mat('k_hfl', (.30, .20, .13), rough=.35), coll); C.area('hla', (.8, Y1 + 1.0, 2.4), .7, 30 * light, color=(1, .76, .48), target=(.8, Y1 + 1.4, .6))
     # counter with cupboards, black granite top
     C.box('ct', (X1 - X0, .62, .04), ((X0 + X1) / 2, -.585, CT - .02), M['gran'], coll, bevel=.006); n = 6; w = (X1 - X0) / n
     for i in range(n): C.box('cd', (w - .012, .018, .76), (X0 + w * (i + .5), -.300, .44), M['door'], coll, bevel=.006); C.box('ch', (.014, .018, .12), (X0 + w * (i + .5) + (.22 if i % 2 else -.22), -.285, .70), M['steel'], coll, bevel=.004)
