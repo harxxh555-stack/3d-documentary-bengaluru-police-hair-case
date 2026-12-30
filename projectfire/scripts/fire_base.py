@@ -65,7 +65,7 @@ def flat(light=1.0, win=True, door=True, cut=False, furn=True, ceil=True, glow=1
     if walls: rbox('wl', (t, YD, CZ), (X0 - t / 2, YD / 2, CZ / 2), M['wall'], 0); rbox('wr', (t, YD, CZ), (X1 + t / 2, YD / 2, CZ / 2), M['wall'], 0)
     for x0, x1, z0, z1 in ((X0, -DW, 0, CZ), (DW, X1, 0, CZ), (-DW, DW, DH, CZ)):
         if cut and x0 == X0: continue
-        rbox('wd', (x1 - x0, t, z1 - z0), ((x0 + x1) / 2, YD + t / 2, (z0 + z1) / 2), M['wall'], 0)
+        rbox('wd', (x1 - x0, .045, z1 - z0), ((x0 + x1) / 2, YD + .0225, (z0 + z1) / 2), M['wall'], 0)
     for x in (-DW - .02, DW + .02):
         if not (cut and x < 0): rbox('df', (.07, .17, DH + .04), (x, YD + .05, DH / 2), M['fr'], .006)
     rbox('dfh', (2 * DW + .11, .17, .07), (0, YD + .05, DH + .035), M['fr'], .006)
@@ -114,7 +114,9 @@ def corridor(light=1.0, lift=lambda f: 0.0, stair=lambda f: 0.0, sign=True, near
     M = fm_(); t = .10; L = x1 - x0; cx = (x0 + x1) / 2; W_ = YW2 - YC; kf = light if callable(light) else (lambda f: light)
     rbox('cfl', (L, W_, t), (cx, (YC + YW2) / 2, -t / 2), tile_mat('ct', 'xy', lo=(.42, .38, .33), hi=(.42, .38, .33), tw=.60, th=.60, rough=.14, grout=(.18, .16, .14)), 0)
     if ceil: rbox('ccl', (L, W_, t), (cx, (YC + YW2) / 2, CZ + t / 2), M['ceil'], 0)
+    for xe, se in ((x0, -1), (x1, 1)): rbox('cwe', (t, W_ + .3, CZ), (xe + se * t / 2, (YC + YW2) / 2, CZ / 2), M['cw'], 0)
     def wall(y, ops, sg):
+        t = .10 if sg > 0 else .045          # the near wall shares its place with the wall of the flat
         xs = [x0] + sorted(v for o in ops for v in o[:2]) + [x1]
         for a, b in zip(xs[::2], xs[1::2]):
             rbox('cw_', (b - a, t, CZ), ((a + b) / 2, y + sg * t / 2, CZ / 2), M['cw'], 0); rbox('cdd', (b - a, .014, 1.0), ((a + b) / 2, y - sg * .007, .50), M['dado'], .003)
