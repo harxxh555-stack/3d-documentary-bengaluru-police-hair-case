@@ -1,0 +1,12 @@
+"""still for the thumbnail: python3 gas_thumb3d.py -- shot=TH res=1 spp=.. probe pq=0.55 out=.."""
+_t = open('/home/user/projectgas/scripts/gas_shots.py').read(); exec(_t[:_t.index("if SHOT in ('A1', 'J1')")])
+sky(); f1, f2 = -13, -5; D = house(blow=(f1, f2)); yx = (.10, -8.2); cam = cam_new(66); rr = random.Random(3)
+C.area('mn', (-9, -14, 14), 5, 1500, color=(.45, .62, 1.0), target=(0, 0, 1.5))
+lamp('in1', (0, 2.0, 1.5), (1, .52, .16), lambda f: 1600 + (5200 * ex(f, f2, 7) + 900 if f >= f2 else 0), .5); lamp('out', (0, -2.6, 3.0), (1, .55, .20), lambda f: 900 * ex(f, f1, 4) + 5200 * ex(f, f2, 8), 1.0)
+for i, (x, z) in enumerate(((-1.75, 1.5), (1.75, 1.5), (0, 1.1))): fire(cam, (x, -.05, z), f1 - 1, 30, v=(.12 * x, -1, .30), sp=6.0, spread=.26, s=(.35, 1.6), life=26, per=10, cool=.95, drag=2.6, up=2.5, jit=.22, seed=10 + i)
+fire(cam, lambda r: (r.uniform(-2.4, 2.4), r.uniform(.8, 4), 2.4), f2, 90, v=lambda p, r: (p.x * .75, (p.y - 2.3) * .4 - .2, 2.2), sp=9.0, spread=.42, s=(.9, 3.4), life=40, per=26, cool=1.05, drag=2.1, up=3.2, jit=.3, seed=31); fire(cam, lambda r: (r.uniform(-2.6, 2.6), r.uniform(0, 1.5), r.uniform(.6, 2.2)), f2, 40, v=(0, -.6, .6), sp=6, spread=.55, s=(.7, 2.4), life=36, per=20, cool=.95, drag=2.4, up=2.4, jit=.2, seed=37)
+embers((0, 0, 1.6), f1, 60, v=9, size=(.012, .035), aim=(0, -1, .45), spread=.55, grav=4, life=34, seed=5); embers((0, 2, 3), f2, 130, v=12, size=(.015, .045), aim=(0, -.35, 1), spread=.6, grav=4, life=30, seed=6)
+h = maa(yx, 4, offset=40, bend=(-4, 0, 0)); act(h, 1, ramp=1, BrowInnerUp=1.0, BrowOuterUp=1.0, EyeWide=1.0, JawOpen=.62); hu.look(h, 1, -.05, 0, 1)
+for side, sg in (('R', -1), ('L', 1)): hand(h, side, lambda f, sg=sg: V((yx[0] + sg * .118, yx[1] - .135, 1.325)), (-sg * .16, .16, .96), (-sg * .92, .32, .05), (sg * 1.0, -.45, -.55), curl=(.20, .18))
+T_ = (yx[0], yx[1], 1.45); C.area('mk', (yx[0] - .5, yx[1] - .8, 1.95), .5, 24, color=(1, .93, .86), target=T_); C.area('mr', (yx[0] + .9, yx[1] + .9, 1.9), .3, 40, color=(1, .52, .18), target=T_); C.area('mr2', (yx[0] - .9, yx[1] + .9, 1.9), .3, 40, color=(1, .52, .18), target=T_)
+cam_on(cam, lambda u: (yx[0] - .02, yx[1] - 1.45, 1.36), lambda u: (yx[0] + .02, yx[1], 1.42), shake=0, roll=lambda u: -4); go(cam)
