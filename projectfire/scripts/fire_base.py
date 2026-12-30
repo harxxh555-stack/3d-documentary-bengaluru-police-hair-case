@@ -247,8 +247,8 @@ def fireman(xy, yaw, role='guest_rs', name='fm1', **k):
     M = fm_(); h = man(xy, yaw, role=role, name=name, hair=False, **k); r = new_empty(name + 'hat', coll); hm = C.mat('fm_hat', (.72, .04, .02), rough=.25, coat=.6)
     for o in (C.sphere('hd', .108, (0, .004, -.018), hm, coll, scale=(1, 1.18, .92), seg=40, rings=24), rbox('hr', (.030, .23, .026), (0, .004, .072), hm, .010), C.cyl('hb', .120, .009, (0, 0, -.050), hm, coll, verts=48), rbox('hp', (.055, .010, .055), (0, -.126, .012), M['brass'], .006), rbox('hn', (.19, .015, .12), (0, .125, -.105), M['dark'], .006)): o.parent = r; (setattr(o, 'scale', (1, 1.22, 1)) if o.name.startswith('hb') else None)
     attach(h, r, 'Bip01 Head', (.190, -.018, 0)); p = new_empty(name + 'ba', coll); [setattr(o, 'parent', p) for o in (C.cyl('bc', .085, .50, (0, .20, 0), C.mat('fm_cyl', (.85, .72, .10), rough=.3, coat=.4), coll, verts=32), rbox('bk', (.28, .05, .50), (0, .125, 0), M['dark'], .01))]; attach(h, p, 'Bip01 Spine2'); k_ = h.arm.scale.x; m = C.mat('fm_tape', (.85, .86, .80), rough=.25)
-    for bone, rr_, fr_ in (('L UpperArm', .066, .55), ('R UpperArm', .066, .55), ('L Forearm', .055, .5), ('R Forearm', .055, .5)):
-        b = h.arm.data.bones['Bip01 ' + bone]; bpy.ops.mesh.primitive_torus_add(major_radius=rr_, minor_radius=.010, major_segments=28, minor_segments=8); t = bpy.context.object; t.data.materials.append(m); t.parent = h.arm; t.parent_type = 'BONE'; t.parent_bone = 'Bip01 ' + bone; t.location = (0, -b.length * (1 - fr_), 0); t.rotation_euler = (math.pi / 2, 0, 0); t.scale = (1 / k_,) * 3
+    for bone, rr_, fr_ in (('L UpperArm', .060, .60), ('R UpperArm', .060, .60), ('L Forearm', .048, .62), ('R Forearm', .048, .62)):
+        b = h.arm.data.bones['Bip01 ' + bone]; bpy.ops.mesh.primitive_torus_add(major_radius=rr_, minor_radius=.010, major_segments=28, minor_segments=8); t = bpy.context.object; t.data.materials.append(m); attach(h, t, 'Bip01 ' + bone, (b.length * k_ * fr_, 0, 0))
     return h
 
 
