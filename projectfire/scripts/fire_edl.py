@@ -20,6 +20,16 @@ for i, L in enumerate(LINES):          # WT['3.lift'] = start of the word "lift"
     w = L.split(); d = _P[i][1] - _P[i][0]; n = [len(re.sub(r'\W', '', x)) + 1.2 for x in w]; c = 0
     for j, x in enumerate(w):
         k = '%d.%s' % (i, re.sub(r'\W', '', x).lower()); WT.setdefault(k, WX.get(k, AT[i] + d * c / sum(n))); c += n[j]
+_CL = []      # caption words
+for i, L in enumerate(LINES):
+    w = L.split(); s = []; c = {}
+    for x in w: k = '%d.%s' % (i, re.sub(r'\W', '', x).lower()); c[k] = c.get(k, 0) + 1; s.append(WT[k] if c[k] == 1 else None)
+    d = _P[i][1] - _P[i][0]; n = [len(re.sub(r'\W', '', x)) + 1.2 for x in w]; o = 0
+    for j in range(len(w)):
+        if s[j] is None: s[j] = WX.get('%d.%s%d' % (i, re.sub(r'\W', '', w[j]).lower(), 2), AT[i] + d * o / sum(n))      # second time the same word is said in a line
+        o += n[j]
+    for j, x in enumerate(w): _CL.append((round(s[j] - .02, 3), round((s[j + 1] if j + 1 < len(w) else AT[i] + d + .12) - .02, 3), x.upper()))
+WORDS = _CL
 _q = lambda t: round(t * FPS) / FPS
 e = -.05
 _C = [('S01', 0.0), ('S02', WT['0.tum'] + e), ('S03', AT[1] + e), ('S04', AT[2] + e), ('S05', WT['2.ruk'] + e), ('S06', AT[3] + e), ('S07', AT[4] + e), ('S08', AT[5] + e), ('S09', AT[6] + e), ('S10', WT['6.seedhiyon'] + e),
