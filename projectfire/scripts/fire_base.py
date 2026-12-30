@@ -13,6 +13,27 @@ s.cycles.transparent_max_bounces = 110          # deep smoke: many thin layers o
 GB.ROOMY = (); R_ = '/home/user/projectfire'; S_ = S0
 OR, BL, WARM = (1.0, .42, .10), (.42, .62, 1.0), (1, .84, .64)
 wf = lambda k: at(WT[k]); X0, X1, YD, CZ = -2.4, 2.4, 4.2, 2.70; YC, YW2 = 4.30, 6.0; LX, SX = 2.2, -2.4; DW, DH = .47, 2.08
+# ---------------------------------------------------------------- the hero (light skin, short brown hair, blue eyes, yellow shirt)
+rb.SRC['hero08'] = 'Adults/Male_Adult_08'; rb.BUILD['hero08'] = (1.78, 1.0); rb.GROUND['hero08'] = rb.GROUND['guest']; _man0 = man
+def big_eyes(h, k=.13, r0=.009, r1=.030):
+    """slightly larger eyes: everything around each eye bone grows, in every face shape"""
+    me = h.face_mesh; W_ = me.matrix_world; sc = W_.to_scale().x; inv = W_.inverted(); kb = me.data.shape_keys.key_blocks; n = len(me.data.vertices); co = np.empty(n * 3); kb[0].data.foreach_get('co', co); B = co.reshape(-1, 3).copy(); s_ = np.ones(n); ce = np.zeros((n, 3))
+    for b in ('Bip01 REye', 'Bip01 LEye'):
+        c = np.array(inv @ (h.arm.matrix_world @ h.arm.data.bones[b].head_local)); d = np.linalg.norm(B - c, axis=1) * sc; x = np.clip((r1 - d) / (r1 - r0), 0, 1); x = x * x * (3 - 2 * x); w = x > 0; s_[w] = 1 + k * x[w]; ce[w] = c
+    print('EYES', int((s_ > 1.01).sum()))
+    for b in kb: b.data.foreach_get('co', co); A_ = co.reshape(-1, 3); b.data.foreach_set('co', (ce + (A_ - ce) * s_[:, None]).ravel())
+    me.data.vertices.foreach_set('co', (ce + (B - ce) * s_[:, None]).ravel()); me.data.update()
+def man(xy=(0, 0), yaw=0, role='hero08', **k):
+    h = _man0(xy, yaw, role=role, **k)
+    if role == 'hero08':
+        big_eyes(h)
+        for n in bpy.data.materials['hero08_eye'].node_tree.nodes:
+            if n.type == 'MIX' and n.blend_type == 'MULTIPLY': c = n.inputs[7].default_value; n.inputs[7].default_value = (.55, .95, 1.35, 1) if abs(c[2] - .07) < .01 else (.92, .90, .88, 1)
+        hm = bpy.data.materials.get('hair_hero08')
+        if hm: [setattr(n.inputs['Color'], 'default_value', (.040, .021, .011, 1)) for n in hm.node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED']
+    return h
+
+
 FM = {}
 def fm_():
     if FM: return FM
@@ -242,7 +263,7 @@ for r_ in ('guest_rs', 'byst1_rs'): b_ = r_.split('_')[0]; rb.SRC[r_] = rb.SRC[b
 def attach(ch, obj, bone, offset=(0, 0, 0)): obj.parent = ch.arm; obj.parent_type = 'BONE'; obj.parent_bone = bone; b = ch.arm.data.bones[bone]; k = 1 / ch.arm.scale.x; obj.location = (offset[0] * k, offset[1] * k - b.length, offset[2] * k); obj.scale = (k,) * 3; obj.rotation_euler = Matrix(((0, 0, 1), (0, -1, 0), (1, 0, 0))).to_euler()
 
 
-def fireman(xy, yaw, role='guest_rs', name='fm1', **k):
+def fireman(xy, yaw, role='cop2_rs', name='fm1', **k):
     """orange suit, silver bands, red helmet with a neck guard, air bottle"""
     M = fm_(); h = man(xy, yaw, role=role, name=name, hair=False, **k); r = new_empty(name + 'hat', coll); hm = C.mat('fm_hat', (.72, .04, .02), rough=.25, coat=.6)
     for o in (C.sphere('hd', .108, (0, .004, -.018), hm, coll, scale=(1, 1.18, .92), seg=40, rings=24), rbox('hr', (.030, .23, .026), (0, .004, .072), hm, .010), C.cyl('hb', .120, .009, (0, 0, -.050), hm, coll, verts=48), rbox('hp', (.055, .010, .055), (0, -.126, .012), M['brass'], .006), rbox('hn', (.19, .015, .12), (0, .125, -.105), M['dark'], .006)): o.parent = r; (setattr(o, 'scale', (1, 1.22, 1)) if o.name.startswith('hb') else None)
