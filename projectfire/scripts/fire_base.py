@@ -282,14 +282,15 @@ def rootz(h, fn):
     for f in range(-1, F + 3): r.location.z = z0 + fn(f); r.keyframe_insert('location', index=2, frame=f)
 
 
-def kneel(h, u=lambda f: 1.0, spine=(26, 0, 0), step=2, wide=6):
+def kneel(h, u=lambda f: 1.0, spine=(26, 0, 0), step=2, wide=6, hip=0):
     """u(f): 0 standing .. 1 kneeling on both knees (thighs upright, lower legs on the floor)"""
     s.frame_set(1); bpy.context.view_layer.update(); W_ = h.arm.matrix_world; hz = lambda b: (W_ @ h.arm.pose.bones['Bip01 L ' + b].head).z; L1, L2 = hz('Thigh') - hz('Calf'), hz('Calf') - .070; print('KNEE', round(L1, 3), round(L2, 3))
     def ang(k): t = 52 * math.sin(math.pi * min(1, k)) * .9; return t, 88 * k + t          # in the end pose the rest pose adds ~20 deg: put right in KN below
     def dz(f): t, c = (math.radians(q) for q in ang(u(f))); return -(L1 * (1 - math.cos(t)) + L2 * (1 - math.cos(c - t)) + KN[3] * u(f))
     rootz(h, dz)
     for f in range(-1, F + 3, step):
-        t, c = ang(u(f)); [rb.pose_add(h, f, {'%s Thigh' % q: (0, 0, TS * t + KN[0] * u(f)), '%s Calf' % q: (0, 0, CS * c + KN[1] * u(f)), '%s Foot' % q: (0, 0, KN[2] * u(f))}, ramp=step) for q, sg in (('L', 1), ('R', -1))]
+        t, c = ang(u(f)); [rb.pose_add(h, f, {'%s Thigh' % q: (0, 0, TS * t + (KN[0] + hip) * u(f)), '%s Calf' % q: (0, 0, CS * c + KN[1] * u(f)), '%s Foot' % q: (0, 0, KN[2] * u(f))}, ramp=step) for q, sg in (('L', 1), ('R', -1))]
+        if hip: rb.pose_add(h, f, {'Pelvis': (hip * u(f), 0, 0)}, ramp=step)
         rb.pose_add(h, f, {'Spine': tuple(v * .45 * u(f) for v in spine), 'Spine1': tuple(v * .55 * u(f) for v in spine)}, ramp=step)
 TS, CS = 1.0, -1.0; KN = [20, 4, -36, .032]          # thigh, calf, foot (degrees), extra drop (m)
 
