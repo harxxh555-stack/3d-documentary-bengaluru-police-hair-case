@@ -57,8 +57,8 @@ elif SHOT == 'A2':     # the kitchen goes up (nobody in it)
     cam_on(cam, lambda u: (.30 - .10 * u, .34 + .62 * sm(u * 1.4), 1.36 + .05 * u), lambda u: (.02, -.70, 1.20 + .30 * sm(u * 1.3)), shake=.018, hits=[(f0, .10), (f0 + 6, .06)], roll=lambda u: 4 - 12 * sm(u * 1.3)); go(cam)
 
 elif SHOT == 'A3':     # the lid hits the ceiling
-    kitchen(front=True, shelf=True, stv=True); M = km(); cam = cam_new(36); fh = 6; r = cooker(body=True); L = bpy.data.objects[r['lid']]; L.parent = None; c1 = V((CX + .02, CY + .06, CEIL - .055))
-    def lp(f): return C0.lerp(c1, sm(min(1, (f + 8) / (fh + 8)))) if f <= fh else c1 + V((.12 * (f - fh) / 30, .10 * (f - fh) / 30, -.5 * 7.0 * ((f - fh) / 30) ** 2 * .55 - .10 * (f - fh) / 30))
+    kitchen(front=True, shelf=True, stv=True); M = km(); cam = cam_new(36); fh = 6; r = cooker(body=True); L = bpy.data.objects[r['lid']]; L.parent = None; c1 = V((CX + .02, CY + .06, CEIL - .055)); cb = c1 + V((0, 0, -.205))          # the lid's own origin is at the cooker's base, .2 below its top
+    def lp(f): return C0.lerp(cb, min(1, (f + 8) / (fh + 8)) ** .8) if f <= fh else cb + V((.12 * (f - fh) / 30, .10 * (f - fh) / 30, -.5 * 7.0 * ((f - fh) / 30) ** 2 * .55 - .10 * (f - fh) / 30))
     ani(L, lp, rot=lambda f: (math.pi * .02 + (.20 if f <= fh else .20 + .085 * (f - fh)), .15 + (0 if f <= fh else -.05 * (f - fh)), f * .10)); cr = C.mat('k_crk', (.16, .13, .10), rough=1); rr = random.Random(6)
     for i in range(11):                      # cracks run out from the hit
         a = i * 6.28 / 11 + rr.uniform(-.2, .2); q = V((c1.x, c1.y, CEIL - .0015)); pts = [q]
@@ -66,7 +66,7 @@ elif SHOT == 'A3':     # the lid hits the ceiling
         o = tube('crk', pts, .0022, cr, coll); hide_until(o, fh)
     o = C.sphere('dent', .075, (c1.x, c1.y, CEIL), cr, coll, scale=(1, 1, .08)); hide_until(o, fh); cl = bpy.data.materials['k_ceil']
     for i in range(34): o = C.box('pl', [rr.uniform(.008, .045) for _ in range(3)], (c1.x + rr.gauss(0, .06), c1.y + rr.gauss(0, .06), CEIL - .02), cl, coll, bevel=.002); fling(o, fh, (rr.gauss(0, 1.3), rr.gauss(0, 1.3), -rr.uniform(.2, 1.6)), [rr.uniform(-14, 14) for _ in range(3)], ts=.6)
-    blast(cam, V((c1.x, c1.y, CEIL - .06)), fh - 1, n=34, v=2.6, s1=.55, per=14, aim=(0, 0, -.12), up=-.2, a=.55, s0=.05, seed=14); drops(V((c1.x, c1.y, CEIL - .06)), (0, 0, -.35), fh, fh + 3, 90, v=3.2, spread=.55, size=(.004, .012), m=M['dal'], grav=7, life=20, seed=4); splat((c1.x, c1.y, CEIL - .003), 60, .62, ax='z'); smoke(cam, lambda f: ck(0, 0, .15), -20, F, per=.9, vel=lambda f: V((0, 0, 2.6)), s0=.10, s1=.64, life=20, alpha=.55, up=.5, spread=.25, mat=STM(), seed=7)
+    blast(cam, V((c1.x, c1.y, CEIL - .06)), fh - 1, n=34, v=2.6, s1=.55, per=14, aim=(0, 0, -.12), up=-.2, a=.55, s0=.05, seed=14); drops(V((c1.x, c1.y, CEIL - .06)), (0, 0, -.35), fh, fh + 3, 90, v=3.2, spread=.55, size=(.004, .012), m=M['dal'], grav=7, life=20, seed=4); o0 = set(bpy.data.objects); splat((c1.x, c1.y, CEIL - .003), 60, .62, ax='z'); [hide_until(q, fh) for q in set(bpy.data.objects) - o0]; smoke(cam, lambda f: ck(0, 0, .15), -20, F, per=.9, vel=lambda f: V((0, 0, 2.6)), s0=.10, s1=.64, life=20, alpha=.55, up=.5, spread=.25, mat=STM(), seed=7)
     C.area('up', (.25, .25, 1.7), .5, 20, color=(1, .86, .66), target=c1); cam_on(cam, lambda u: (.40 - .08 * u, .10 + .08 * u, 1.42 + .10 * u), lambda u: V((c1.x, c1.y, 2.30 + .16 * sm(u * 3) - .20 * sm(u * 1.6 - .6))), shake=.010, hits=[(fh, .12), (fh + 5, .04)], roll=lambda u: -10 + 12 * sm(u)); go(cam)
 
 elif SHOT == 'B1':     # she looks round the door: safe, but look at the kitchen!
