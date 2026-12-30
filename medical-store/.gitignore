@@ -1,0 +1,6 @@
+# The main .gitignore of this repository hides most file types. Show everything here,
+# except what the computer can make again.
+!*
+node_modules/
+dist/
+.DS_Store

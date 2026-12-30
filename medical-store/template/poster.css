@@ -1,0 +1,21 @@
+@page { size: 148mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #d9dedb; color: #10231a; font-family: Head, "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.help { max-width: 148mm; margin: 0 auto; padding: 1rem; font: 1.0625rem/1.45 system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; }
+.help p { flex: 1 1 15rem; }
+.help button { font: 700 1.1875rem system-ui, sans-serif; min-height: 3.5rem; padding: 0 1.4rem; border: 0; border-radius: .5rem; background: __BOARD__; color: #fff; cursor: pointer; }
+.sheet { width: 148mm; height: 210mm; margin: 0 auto 2rem; background: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; position: relative; }
+.sheet header { width: 100%; background: __BOARD__; color: #fff; padding: 9mm 9mm 7mm; box-shadow: inset 0 0 0 2.2mm __BOARD__, inset 0 0 0 2.9mm #ffd43b; }
+h1 { font-size: 15.5mm; line-height: 1.02; text-wrap: balance; }
+h1.long { font-size: 11.5mm; }
+h1 span { display: block; color: #ffd43b; font-size: .72em; line-height: 1.25; }
+.code { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.qr { height: 100%; max-height: 94mm; aspect-ratio: 1; display: block; }
+.say { padding: 0 9mm; line-height: 1.22; text-wrap: balance; }
+.say p:first-child { font-size: 8.4mm; }
+.say p + p { font-size: 7.4mm; margin-top: 2mm; }
+.web { width: 100%; margin-top: 5mm; background: #ffd43b; font-size: 7.6mm; line-height: 1.15; padding: 4.2mm 8mm 3.6mm; overflow-wrap: anywhere; }
+.web.small { font-size: 6mm; }
+.sample { width: 100%; background: #fff; font: 600 3.4mm/1.2 system-ui, sans-serif; padding: 1.8mm 0; }
+@media screen and (max-width: 148mm) { .sheet { zoom: .62; } }
+@media print { body { background: #fff; } .help { display: none; } .sheet { margin: 0; zoom: 1; } }

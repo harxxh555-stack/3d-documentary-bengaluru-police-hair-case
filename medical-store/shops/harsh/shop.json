@@ -1,0 +1,46 @@
+{
+  "demo": true,
+  "hospitalPharmacy": false,
+  "boardColour": "green",
+
+  "website": "https://harsh-pharmacy.example",
+
+  "name": "Harsh Pharmacy",
+  "nameHindi": "हर्ष फार्मेसी",
+  "tagline": "Chemist & Druggist",
+  "taglineHindi": "दवा विक्रेता",
+
+  "phone": "00000 00000",
+  "whatsapp": "00000 00000",
+
+  "licences": [
+    { "type": "Form 20", "number": "DEMO-20-0000" },
+    { "type": "Form 21", "number": "DEMO-21-0000" }
+  ],
+  "licenceHolder": "Demo Licence Holder",
+  "licenceHolderHindi": "डेमो लाइसेंस धारक",
+
+  "address": "Shop No. 00, Demo Market, Demo Road, Lucknow, Uttar Pradesh 000000",
+  "addressHindi": "दुकान नं. 00, डेमो मार्केट, डेमो रोड, लखनऊ, उत्तर प्रदेश 000000",
+  "landmark": "Near Demo Chowk",
+  "landmarkHindi": "डेमो चौक के पास",
+  "mapLink": "https://www.google.com/maps/search/?api=1&query=Lucknow%2C%20Uttar%20Pradesh",
+
+  "pharmacist": {
+    "name": "Demo Pharmacist",
+    "nameHindi": "डेमो फार्मासिस्ट",
+    "registrationNumber": "DEMO-00000"
+  },
+
+  "timings": {
+    "monday": "08:00-22:00",
+    "tuesday": "08:00-22:00",
+    "wednesday": "08:00-22:00",
+    "thursday": "08:00-22:00",
+    "friday": "08:00-22:00",
+    "saturday": "08:00-22:00",
+    "sunday": "09:00-14:00"
+  },
+
+  "stockUpdated": "2026-12-30"
+}
