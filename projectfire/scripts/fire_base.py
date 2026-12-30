@@ -152,7 +152,7 @@ def corridor(light=1.0, lift=lambda f: 0.0, stair=lambda f: 0.0, sign=True, near
         tri_ = [rbox('lda', (.016, .006, .055), (LX + dx, YW2 - .030, 2.36), emit_mat('f_red_e', (1, .10, .03), 6.0), 0, rot=(0, a, 0)) for dx, a in ((-.018, -.7), (.018, .7))]
         r = new_empty('sdoor', coll, (SX - .48, YW2 + .03, .01)); panel_door(r, w=.96, h=2.07, m=C.mat('f_sd', (.10, .24, .20), rough=.45, coat=.2)); ani(r, None, rot=lambda f: (0, 0, 1.75 * stair(f)))
         [rbox('sfr', (.07, .16, 2.12), (x, YW2 + .03, 1.06), M['steel2'], .005) for x in (SX - .52, SX + .52)]; rbox('sfr', (1.1, .16, .07), (SX, YW2 + .03, 2.12), M['steel2'], .005)
-        if stairroom: rbox('srb', (2.4, .08, 3), (SX, YW2 + 2.6, 1.5), M['conc'], 0); [rbox('srs', (.08, 2.6, 3), (SX + sx * 1.2, YW2 + 1.3, 1.5), M['conc'], 0) for sx in (-1, 1)]; rbox('srf', (2.4, 1.1, .1), (SX, YW2 + .55, -.05), M['conc'], 0); lamp('srl', (SX, YW2 + 1.2, 2.3), (.75, 1.0, .85), lambda f: 40, .25)
+        if stairroom: rbox('srb', (2.4, .08, 3), (SX, YW2 + 2.6, 1.5), M['conc'], 0); [rbox('srs', (.08, 2.6, 3), (SX + sx * 1.2, YW2 + 1.37, 1.5), M['conc'], 0) for sx in (-1, 1)]; rbox('srf', (2.4, 1.1, .1), (SX, YW2 + .55, -.05), M['conc'], 0); lamp('srl', (SX, YW2 + 1.0, 2.5), (.80, 1.0, .88), lambda f: 40 + 130 * stair(f), .25)
         if sign: exit_sign((SX, YW2 - .035, 2.38))
     if near:
         wall(YC, [(-DW, DW, DH), (-4.6, -3.66, DH), (3.66, 4.6, DH)] if flatdoor else [(-DW, DW, DH)], -1)
@@ -259,7 +259,7 @@ def boom(a, tip, mid=None):
 
 
 # ---------------------------------------------------------------- people
-for r_ in ('guest_rs', 'byst1_rs'): b_ = r_.split('_')[0]; rb.SRC[r_] = rb.SRC[b_]; rb.BUILD[r_] = rb.BUILD[b_]; rb.GROUND[r_] = rb.GROUND[b_]
+for r_ in ('guest_rs', 'byst1_rs', 'cop2_rs'): b_ = r_.split('_')[0]; rb.SRC[r_] = rb.SRC[b_]; rb.BUILD[r_] = rb.BUILD[b_]; rb.GROUND[r_] = rb.GROUND[b_]
 def attach(ch, obj, bone, offset=(0, 0, 0)): obj.parent = ch.arm; obj.parent_type = 'BONE'; obj.parent_bone = bone; b = ch.arm.data.bones[bone]; k = 1 / ch.arm.scale.x; obj.location = (offset[0] * k, offset[1] * k - b.length, offset[2] * k); obj.scale = (k,) * 3; obj.rotation_euler = Matrix(((0, 0, 1), (0, -1, 0), (1, 0, 0))).to_euler()
 
 

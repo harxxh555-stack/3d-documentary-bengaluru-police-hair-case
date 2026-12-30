@@ -33,7 +33,7 @@ elif SHOT == 'S03':     # looking down
     aim((0, -1.5, HZ - 1.5), 60, (0, .1, HZ + 1.0), .8, OR); cam_on(cam, lambda u: (.25 - .30 * u, -.35 - .55 * sm(u), HZ + 2.12 + .10 * sm(u)), lambda u: (0, -4.5 + 2.2 * sm(u * 1.6), HZ - 7 - 9 * sm(u * 1.6)), shake=.012, hits=[(1, .08)], roll=lambda u: -10 + 16 * sm(u)); cam.data.clip_start = .02; go(cam)
 
 elif SHOT == 'S04':     # he runs to the lift
-    corridor(light=.8); C.area('kf', (2.2, 4.8, 2.4), .8, 22, color=(1, .93, .84), target=(.5, 5.2, 1.2)); h = man((-4.2, 5.15), 90, offset=0); print('RUN', rb.speed('m_run_fast_01')); h.walk([(4.2, 5.25)], -4, clip='m_run_fast_01', ease=2); fear(h, jaw=.35); cam = cam_new(27); layer(cam, 26, 1.9, 2.6, a=.30, box_=((-5.5, 1.5), (4.5, 5.8)), mat=csmoke()); lamp('or', (-5.4, 5.1, 1.6), OR, lambda f: 40 + 8 * math.sin(f * 1.7), .3)
+    corridor(light=.8); C.area('kf', (2.2, 4.8, 2.4), .8, 22, color=(1, .93, .84), target=(.5, 5.2, 1.2)); h = man((-5.6, 5.15), 90, offset=0); print('RUN', rb.speed('m_run_fast_01')); h.walk([(2.15, 5.25)], -4, clip='m_run_fast_01', ease=2); fear(h, jaw=.35); cam = cam_new(27); layer(cam, 26, 1.9, 2.6, a=.30, box_=((-5.5, 1.5), (4.5, 5.8)), mat=csmoke()); lamp('or', (-5.4, 5.1, 1.6), OR, lambda f: 40 + 8 * math.sin(f * 1.7), .3)
     cam_on(cam, lambda u: (4.3 - .1 * u, 4.68, 1.24 + .10 * u), lambda u: (lerp(-1.0, 1.9, u), 5.22, 1.25), shake=.014, roll=lambda u: 6 - 9 * sm(u)); go(cam)
 
 elif SHOT == 'S05':     # STOP: the finger stops in front of the lift button
