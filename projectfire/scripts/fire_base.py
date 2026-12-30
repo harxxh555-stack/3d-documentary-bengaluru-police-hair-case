@@ -9,6 +9,7 @@ for k in ('gas_edl', 'cook_edl', 'sim_edl'): sys.modules[k] = fire_edl
 sys.path.insert(0, '/home/user/projectgas/scripts')
 from gas_base import *
 import gas_base as GB
+s.cycles.transparent_max_bounces = 110          # deep smoke: many thin layers over each other
 GB.ROOMY = (); R_ = '/home/user/projectfire'; S_ = S0
 OR, BL, WARM = (1.0, .42, .10), (.42, .62, 1.0), (1, .84, .64)
 wf = lambda k: at(WT[k]); X0, X1, YD, CZ = -2.4, 2.4, 4.2, 2.70; YC, YW2 = 4.30, 6.0; LX, SX = 2.2, -2.4; DW, DH = .47, 2.08
