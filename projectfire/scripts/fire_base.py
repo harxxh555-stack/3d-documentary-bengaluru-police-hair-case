@@ -177,9 +177,9 @@ def tower(fire=((4, 2), (4, 3), (5, 2), (5, 3), (5, 1)), hisroom=True, lit=.35, 
 def burn(cam, wins=((4, 0), (4, 3), (5, 0), (5, 3), (5, -3)), per=1.0, seed=1, k=1.0, smk=1.0, drift=.35, top=1.0):
     """flames out of the windows (floor, x) and a column of smoke that goes up past the 10th floor"""
     for i, (fl, x) in enumerate(wins):
-        z = fl * FH + 1.6; fire(cam, lambda r, x=x, z=z: (x + r.uniform(-.6, .6), -.15, z + r.uniform(-.3, .4)), -24, int((24 + F) * per), v=(0, -.45, 1), sp=2.6, spread=.22, s=(.55, 1.9), life=24, per=per, cool=.95, up=3.0, jit=.12, seed=seed + i, a=.92, k=k)
+        z = fl * FH + 1.6; fire(cam, lambda r, x=x, z=z: (x + r.uniform(-.6, .6), -.15, z + r.uniform(-.3, .4)), -24, int((24 + F) * per), v=(0, -.45, 1), sp=3.4, spread=.24, s=(.8, 2.9), life=26, per=per * 1.15, cool=.95, up=4.2, jit=.14, seed=seed + i, a=.92, k=k)
         lamp('bl%d' % i, (x, -1.6, z + 1.0), (1, .45, .12), lambda f, i=i: 900 * (1 + .22 * math.sin(f * 1.9 + i) + .16 * math.sin(f * 3.4 + 2 * i)), .6)
-        if smk: smoke(cam, lambda f, x=x, z=z: V((x, -.5, z + 1.6)), -80, F, per=.30 * smk, vel=lambda f, i=i: V((drift * (1 + .2 * i), -.55, 4.2)), s0=1.2, s1=6.4 * top, life=84, alpha=.55, up=.6, spread=.35, mat=sm_mat('tsm', lit=(.20, .13, .10), dark=(.030, .028, .034), e=1.0), seed=seed + 40 + i, drag=.12, jit=.3)
+        if smk: smoke(cam, lambda f, x=x, z=z: V((x, -.5, z + 1.6)), -80, F, per=.30 * smk, vel=lambda f, i=i: V((drift * (1 + .2 * i), -.55, 4.2)), s0=1.6, s1=7.0 * top, life=84, alpha=.80, up=.6, spread=.35, mat=sm_mat('tsm', lit=(.50, .33, .25), dark=(.085, .075, .085), e=1.0), seed=seed + 40 + i, drag=.12, jit=.3)
 
 
 def ground(n=26):
