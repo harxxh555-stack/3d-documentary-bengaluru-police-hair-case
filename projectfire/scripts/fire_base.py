@@ -22,7 +22,8 @@ def fm_():
 # ---------------------------------------------------------------- smoke that thins out near walls (no hard cut lines)
 def sm_mat(name, lit=(.17, .16, .155), dark=(.045, .042, .042), e=1.0, planes=(), bounce=None):
     """planes = (axis, value where it is gone, value where it is full)"""
-    m = smoke_mat(name, lit=lit, dark=dark, e=e)
+    return soften(smoke_mat(name, lit=lit, dark=dark, e=e), planes)
+def soften(m, planes):
     if m.get('soft') or not planes: return m
     m['soft'] = 1; nd, ln = m.node_tree.nodes, m.node_tree.links; mx = [n for n in nd if n.type == 'MIX_SHADER'][0]; cur = mx.inputs[0].links[0].from_socket; g = nd.new('ShaderNodeNewGeometry'); sx = nd.new('ShaderNodeSeparateXYZ'); ln.new(g.outputs['Position'], sx.inputs[0])
     for ax, a0, a1 in planes: mr = nd.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs[1].default_value = a0; mr.inputs[2].default_value = a1; ln.new(sx.outputs[ax], mr.inputs[0]); mu = nd.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; ln.new(cur, mu.inputs[0]); ln.new(mr.outputs[0], mu.inputs[1]); cur = mu.outputs[0]
