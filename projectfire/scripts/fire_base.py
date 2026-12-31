@@ -314,3 +314,23 @@ def roll_cloth(p, L=.95, r=.045, m=None, name='roll', seed=2, sq=.7):
     for i in range(n):
         u = i / (n - 1); x = (u - .5) * L; R = r * (.82 + .30 * mnoise.noise(V((u * 9, seed, 0))) + .12 * math.sin(u * 40)) * (1 - .55 * abs(2 * u - 1) ** 6); G.append([(x, .012 * math.sin(u * 11) + R * math.cos(a) * (1.1 + .12 * math.sin(3 * a + u * 14)), R * sq * (1 + math.sin(a)) + .004 * math.sin(5 * a + u * 22)) for a in np.linspace(0, 2 * math.pi, k, endpoint=False)])
     o = grid_mesh(name, G, [m or fm_()['wet']], coll, closed_u=False, sub=1) if False else grid_mesh(name, [g + [g[0]] for g in G], [m or fm_()['wet']], coll, sub=1); o.location = p; return o
+
+
+# ---------------------------------------------------------------- speed: smoke and fire cards (soft round blobs on square sheets) cost most of the time.  Same picture, less work:
+# trimmed to the round blob (the corners are empty), seen only by the camera, no blur of their own (they are soft anyway)
+_go0 = go
+def go(cam):
+    import os
+    fast = os.environ.get('FASTSMOKE', '1'); n = 0; RT = .47; K = 14
+    if fast != '0':
+        for o in bpy.data.objects:
+            if o.type != 'MESH' or not any(c.type == 'COPY_ROTATION' and c.target == cam for c in o.constraints) or len(o.data.vertices) != 4 or o.data.users > 1: continue
+            uv = o.data.uv_layers[0].data; vs = [o.data.vertices[l.vertex_index].co.copy() for l in o.data.loops]; uvs = [tuple(d.uv) for d in uv]; ma = o.data.materials[0]
+            if sorted(uvs) != [(0, 0), (0, 1), (1, 0), (1, 1)]: continue
+            c0 = {u: v for u, v in zip(uvs, vs)}; ex_, ey_ = c0[(1, 0)] - c0[(0, 0)], c0[(0, 1)] - c0[(0, 0)]; R = RT / math.cos(math.pi / K); q = [(.5 + R * math.cos(2 * math.pi * (i + .5) / K), .5 + R * math.sin(2 * math.pi * (i + .5) / K)) for i in range(K)]
+            me = bpy.data.meshes.new('card'); me.from_pydata([c0[(0, 0)] + ex_ * a + ey_ * b for a, b in q], [], [tuple(range(K))]); me.uv_layers.new(); [setattr(me.uv_layers[0].data[i], 'uv', q[i]) for i in range(K)]; me.materials.append(ma); o.data = me
+            if 'c' in fast or fast == '1': o.visible_diffuse = False; o.visible_transmission = False; o.visible_volume_scatter = False
+            if 'm' in fast or fast == '1': o.cycles.use_motion_blur = False
+            n += 1
+    print('SMOKE CARDS', fast, n)
+    return _go0(cam)
