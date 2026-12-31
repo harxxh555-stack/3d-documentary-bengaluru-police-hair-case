@@ -4,7 +4,9 @@ import sys
 S0 = '/home/user/projectfire/scripts'
 if '--' not in sys.argv: sys.argv.append('--')
 if not any(a.startswith('out=') for a in sys.argv): sys.argv.append('out=/home/user/projectfire/renders/frames')
-sys.path.insert(0, S0); import fire_edl
+sys.path.insert(0, S0); import fire_edl, fire_edl_v1, os
+_sh = [a[5:] for a in sys.argv if a.startswith('shot=')]
+if _sh and _sh[0] in fire_edl.OFF or _sh == ['TH']: fire_edl = fire_edl_v1; sys.modules['fire_edl'] = fire_edl      # rendered before the voice: old timing, entered at OFF
 for k in ('gas_edl', 'cook_edl', 'sim_edl'): sys.modules[k] = fire_edl
 sys.path.insert(0, '/home/user/projectgas/scripts')
 from gas_base import *

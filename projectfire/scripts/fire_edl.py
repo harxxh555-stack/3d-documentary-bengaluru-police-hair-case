@@ -1,41 +1,35 @@
-"""Edit list, BUILDING FIRE (10th floor) reel.  1 rendered frame = 1 video frame.
-EST = True: no voice yet, the timing is estimated from the text.  When the voice arrives put (start, end) of every line in PIECES and the word times in WX."""
-import re
-FPS = 30; EST = True; GAP = .20
-LINES = ["Building mein AAG lagi aur tum 10th floor par ho!", "Kaise bachoge?", "Lift ki taraf bhaage? RUK JAO!", "Bijli gayi toh lift hi tumhara PINJRA ban jayegi!",
-         "Toh seedhiyan? Pehle darwaza chhoo kar dekho", "GARAM hai? Toh kholna mat!", "Thanda hai aur raasta saaf hai toh seedhiyon se neeche niklo.",
-         "Lekin corridor mein dhuaan bhara hai toh wapas ANDAR!", "Ab dhuaan darwaze ke neeche se ghusne laga kya karoge?", "Kapde geele karo aur har daraar BAND kar do!",
-         "Phir bhi dhuaan aa raha hai? Neeche jhuk jao saaf hawa farsh ke paas hoti hai.", "Fire brigade ko call karo floor aur flat number batao!", "Par itne dhuein mein wo tumhe DHOONDHENGE kaise?",
-         "Khidki par jao aur chamakdaar kapda ya phone ki TORCH hilao!", "Aur chahe kuch bhi ho khidki se KOODNA MAT!", "Dekho madad aa gayi!", "Ab batao tumhari building mein fire exit kahan hai?"]
-PIECES = None; WX = {}
-def _est():
-    P, t = [], .06
-    for L in LINES: d = .20 + .058 * len(re.sub(r'\W', '', L)) + .13 * L.count('?') + .06 * L.count(' '); P.append((t, t + d)); t += d + GAP
-    return P
-_P = PIECES or _est()
-AT = []; _t = .06
-for a, b in _P: AT.append(_t); _t += (b - a) + GAP
-VO_END = _t - GAP; WT = {}
-for i, L in enumerate(LINES):          # WT['3.lift'] = start of the word "lift" in line 3
-    w = L.split(); d = _P[i][1] - _P[i][0]; n = [len(re.sub(r'\W', '', x)) + 1.2 for x in w]; c = 0
-    for j, x in enumerate(w):
-        k = '%d.%s' % (i, re.sub(r'\W', '', x).lower()); WT.setdefault(k, WX.get(k, AT[i] + d * c / sum(n))); c += n[j]
-_CL = []      # caption words
-for i, L in enumerate(LINES):
-    w = L.split(); s = []; c = {}
-    for x in w: k = '%d.%s' % (i, re.sub(r'\W', '', x).lower()); c[k] = c.get(k, 0) + 1; s.append(WT[k] if c[k] == 1 else None)
-    d = _P[i][1] - _P[i][0]; n = [len(re.sub(r'\W', '', x)) + 1.2 for x in w]; o = 0
-    for j in range(len(w)):
-        if s[j] is None: s[j] = WX.get('%d.%s%d' % (i, re.sub(r'\W', '', w[j]).lower(), 2), AT[i] + d * o / sum(n))      # second time the same word is said in a line
-        o += n[j]
-    for j, x in enumerate(w): _CL.append((round(s[j] - .02, 3), round((s[j + 1] if j + 1 < len(w) else AT[i] + d + .12) - .02, 3), x.upper()))
-WORDS = _CL
+"""Edit list, BUILDING FIRE (10th floor) reel, short version cut to the voice (29 s).  1 rendered frame = 1 video frame.
+Scenes rendered before the voice arrived keep their old timing (fire_edl_v1.py) and are entered at frame OFF + 1."""
+FPS = 30
+_W = """BUILDING .02 MEIN .42 AAG .58 LAGI .86-1.20 | AUR 1.64 TUM 1.76 10TH 1.92 FLOOR 2.18 PAR 2.42 HO! 2.56-2.80
+LIFT? 3.19-3.60 | RUK 3.80 JAO! 3.98-4.24
+BIJLI 4.50 GAYI 4.84-5.14 | TOH 5.34 LIFT 5.46 HI 5.74 TUMHARA 5.84 PINJRA 6.18 BAN 6.50 JAYEGI! 6.64-7.04
+DARWAZA 7.46 CHHOO 7.90 KAR 8.10 DEKHO 8.24-8.60
+GARAM 8.89 HAI? 9.16-9.40 | TOH 9.63 KHOLNA 9.74 MAT! 10.02-10.32
+THANDA 10.62 HAI 10.90-11.10 | RAASTA 11.30 SAAF 11.58 HAI? 11.82-12.04 | SEEDHIYON 12.24 SE 12.66 NIKLO! 12.76-13.08
+CORRIDOR 13.46 MEIN 13.80 DHUAAN? 13.92-14.30 | WAPAS 14.55 ANDAR! 14.80-15.18
+GEELE 15.45 KAPDE 15.74 SE 16.04 HAR 16.22 DARAAR 16.48 BAND 16.80 KARO 17.08-17.36 | AUR 17.52 NEECHE 17.66 JHUK 17.94 JAO! 18.10-18.36
+FIRE 18.73 BRIGADE 18.98 KO 19.26 CALL 19.36 KARO 19.54-19.84 | FLOOR 20.10 AUR 20.44 FLAT 20.60 NUMBER 20.86 BATAO! 21.10-21.46
+KHIDKI 21.72 SE 22.00 CHAMAKDAAR 22.16 KAPDA 22.64 YA 22.94 PHONE 23.10 KI 23.38 TORCH 23.50 HILAO! 23.76-24.16
+PAR 24.42 KOODNA 24.58 MAT! 24.98-25.40
+DEKHO 25.74-26.14 | MADAD 26.41 AA 26.64 GAYI! 26.76-27.02
+TUMHARI 27.38 BUILDING 27.66 MEIN 27.94 FIRE 28.10 EXIT 28.42 KAHAN 28.66 HAI? 28.90-29.20"""
+WORDS = []
+for _l in _W.split('\n'):
+    for _p in _l.split('|'):
+        _t = _p.split(); _w = _t[::2]; _s = _t[1::2]; _e = float(_s[-1].split('-')[1]); _a = [float(x.split('-')[0]) for x in _s]
+        for j, x in enumerate(_w): WORDS.append((round(_a[j] - .02, 3), round((_a[j + 1] if j + 1 < len(_a) else _e) - .02, 3), x))
+LINES = _W.split('\n'); AT = [float(l.split()[1].split('-')[0]) for l in LINES]; VO_END = 29.20
+# moments the scenes and the sound wait for (names from the first version)
+WT = {'0.tum': 1.64, '0.ho': 2.56, '2.ruk': 3.80, '3.gayi': 4.84, '4.chhoo': 8.10, '5.toh': 9.63, '7.bhara': 13.78, '11.flat': 20.60, '14.koodna': 24.87, '16.exit': 28.42, '12.dhoondhenge': 25.9}
 _q = lambda t: round(t * FPS) / FPS
-e = -.05
-_C = [('S01', 0.0), ('S02', WT['0.tum'] + e), ('S03', AT[1] + e), ('S04', AT[2] + e), ('S05', WT['2.ruk'] + e), ('S06', AT[3] + e), ('S07', AT[4] + e), ('S08', AT[5] + e), ('S09', AT[6] + e), ('S10', WT['6.seedhiyon'] + e),
-      ('S11', AT[7] + e), ('S12', WT['7.wapas'] + e), ('S13', AT[8] + e), ('S14', WT['8.kya'] + e), ('S15', AT[9] + e), ('S16', WT['9.aur'] + e), ('S17', AT[10] + e), ('S18', WT['10.neeche'] + e), ('S19', AT[11] + e), ('S20', WT['11.floor'] + e),
-      ('S21', AT[12] + e), ('S22', AT[13] + e), ('S23', WT['13.phone'] + e), ('S24', AT[14] + e), ('S25', AT[15] + e), ('S26', AT[16] + e)]
-TOTAL_S = _q(VO_END + .30)
+_C = [('S01', 0.0), ('S02', 1.59), ('S03', 2.30), ('S04', 2.90), ('S05', 3.75), ('S06', 4.46), ('S07', 7.41), ('S08', 8.84), ('S09', 10.57), ('S10', 12.19), ('S11', 13.41), ('S12', 14.50), ('S15', 15.40), ('S16', 16.20), ('S18', 17.47),
+      ('S19', 18.68), ('S20', 20.05), ('S22', 21.67), ('S23', 22.97), ('S24', 24.37), ('S21', 25.69), ('S25', 26.25), ('S26', 27.33)]
+TOTAL_S = _q(29.40)
+OFF = {'S01': 2, 'S02': 14, 'S03': 12, 'S04': 16, 'S05': 0, 'S06': 1, 'S21': 45, 'S23': 1, 'S24': 45, 'S25': 4, 'S26': 37}
 EDL = [(n, _q(a), _q(_C[i + 1][1]) if i + 1 < len(_C) else TOTAL_S) for i, (n, a) in enumerate(_C)]
-NCUT = {n: round((b - a) * FPS) for n, a, b in EDL}; NCUT['TH'] = 30; NSRC = dict(NCUT); ST = {x[0]: x[1] for x in EDL}; EN = {x[0]: x[2] for x in EDL}
-if __name__ == '__main__': print('TOTAL', TOTAL_S, 'frames', sum(NCUT.values()) - 30); print('  '.join('%s %d' % (n, NCUT[n]) for n, a, b in EDL))
+NCUT = {n: round((b - a) * FPS) for n, a, b in EDL}; NSRC = {n: NCUT[n] + OFF.get(n, 0) for n in NCUT}; NCUT['TH'] = 30; ST = {x[0]: x[1] for x in EDL}; EN = {x[0]: x[2] for x in EDL}
+if __name__ == '__main__':
+    print('TOTAL', TOTAL_S, 'frames', sum(NCUT.values()) - 30); print('  '.join('%s %d' % (n, NCUT[n]) for n, a, b in EDL))
+    import fire_edl_v1 as o, os
+    for n in OFF: h = len(os.listdir('/home/user/projectfire/renders/frames/' + n)); print(n, 'uses', OFF[n] + 1, '-', NSRC[n], 'of', o.NCUT[n], 'rendered', h, '' if h >= NSRC[n] else '<-- MORE NEEDED')

@@ -8,7 +8,8 @@ _src = open('/home/user/projectks/v2/scripts/v2_compose.py').read()
 _src = _src[:_src.index('CAP_EVENTS = []')].replace('from v2_edl import SHOTS, STARTS, TOTAL, FPS, CAPS, V2, t_of, IMP_IDX', 'FPS = 30; V2 = "/"')
 exec(_src)
 from fire_edl import EDL as _E, NSRC as NSRC_, ST, EN
-EDL = [(n, a, b, n, 1, 'fit') for n, a, b in _E]
+from fire_edl import OFF
+EDL = [(n, a, b, n, 1 + OFF.get(n, 0), 'fit') for n, a, b in _E]
 NEED = {n: (1, k) for n, k in NSRC_.items()}; VO = True
 def speed(nm): return 1
 R = '/home/user/projectfire'; FR = R + ('/renders/frames/' if 'draft' in sys.argv else '/renders/sr/')   # real in-between frames, sharpened to 1080x1920
