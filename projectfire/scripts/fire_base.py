@@ -316,6 +316,22 @@ def roll_cloth(p, L=.95, r=.045, m=None, name='roll', seed=2, sq=.7):
     o = grid_mesh(name, G, [m or fm_()['wet']], coll, closed_u=False, sub=1) if False else grid_mesh(name, [g + [g[0]] for g in G], [m or fm_()['wet']], coll, sub=1); o.location = p; return o
 
 
+def cloth_held(arm, bone, th, L=.66, W=.46, off=(0, 0, 0), lag=1.5, nu=26, nv=34, nm='cloth_held', out=.10):
+    """bright cloth gathered in the fist (it always follows the hand bone): pleats run down from the hand; th(f) = angle from straight down (radians, + = towards +x), the lower part lags behind"""
+    m = C.mat('f_clothw', (.93, .93, .90), rough=.75); o_ = V(off)
+    def sh(f):
+        P = []; c = V((0, 0, 0)); du = 1 / (nu - 1); row = []
+        for i in range(nu):                                              # the tail above the fist, then the cloth below it
+            u = i * du; a = th(f - lag * 3.2 * u); t_ = V((math.sin(a), -out * u, -math.cos(a))); n_ = V((math.cos(a), 0, math.sin(a)))
+            if i: c = c + t_.normalized() * (L * du)
+            w = .030 + W * (1 - math.exp(-3.2 * u)) * .98; pl = .012 + .040 * min(1, u * 1.6)
+            for j in range(nv):
+                v = j / (nv - 1) - .5; fold = math.sin(v * 21 + 1.3 * math.sin(u * 3 + f * .16)) * pl + .035 * u * math.sin(v * 6 - f * .55 + u * 6); row.append(tuple(o_ + c + n_ * (w * v) + V((0, fold, .02 * u * math.sin(v * 9 + f * .4)))))
+        return row
+    P = sh(0); G = [[P[i * nv + j] for j in range(nv)] for i in range(nu)]; o = grid_mesh(nm, G, [m], coll, sub=0); shape_keys(o, {f: sh(f) for f in range(0, F + 2)}); [setattr(p, 'use_smooth', True) for p in o.data.polygons]
+    c = o.constraints.new('COPY_LOCATION'); c.target = arm; c.subtarget = bone; return o
+
+
 # ---------------------------------------------------------------- speed: smoke and fire cards (soft round blobs on square sheets) cost most of the time.  Same picture, less work:
 # trimmed to the round blob (the corners are empty), seen only by the camera, no blur of their own (they are soft anyway)
 _go0 = go
