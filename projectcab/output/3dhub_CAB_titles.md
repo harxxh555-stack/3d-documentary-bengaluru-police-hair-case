@@ -1,17 +1,37 @@
-# Galat Cab Short: upload text
+# Khatra Box, video 1: upload text
 
-## Titles (pick one, all under 60 characters)
-1. Raat 10:45, Cab Galat Raaste Pe Mud Gayi 😱 #shorts
-2. Hum Kiski Gaadi Mein Baithe The? 😨 #shorts
-3. Cab Ka Number Dekha Tha? Yeh Galti Mat Karna! #shorts
+## Title
+Cab Galat Raaste Pe Mud Gayi 😱 Utroge Ya Call? #shorts
 
-## Caption
-Riya aur Golu raat ko cab mein baithe, aur cab galat raaste pe mud gayi. Aap utarte ya 112 pe call karte?
-Cab mein baithne se pehle number plate app se zaroor milao.
+Other options:
+- Raat 10:45, Cab Galat Raaste Pe Mud Gayi 😱 #shorts
+- Hum Kiski Gaadi Mein Baithe The? 😨 #shorts
 
-Yeh ek kaalpanik (fictional) kahani hai, sirf safety samjhane ke liye. Emergency mein 112 dial karein.
+## Description
+Raat 10:45. Riya aur Golu cab mein the, aur driver ne achanak galat raasta le liya. Gate lock, sunsaan road... aap hote toh kya karte? 😰
 
-#shorts #cabsafety #hindistory #3danimation #suspense
+End tak dekho, asli khatra toh last mein pata chalta hai!
+
+✅ Cab mein baithne se pehle number plate app se milao
+✅ Khatra lage toh 112 pe call karo
+✅ Chalti gaadi se kabhi mat koodo
+
+👇 Comment karo: aap number plate check karte ho? HAAN ya NAHI
+
+Aisi aur kahaniyon ke liye Khatra Box ko subscribe karo!
+
+Yeh ek kaalpanik (fictional) kahani hai, sirf safety samjhane ke liye.
+Voices: ElevenLabs (elevenlabs.io)
+
+#shorts #khatrabox #cabsafety #hindistory #3danimation
+
+## Tags
+cab safety, galat cab, cab driver story, hindi suspense story, 3d animation hindi, hindi cartoon story, safety tips hindi, 112 emergency number, number plate check, khatra box
 
 ## Pinned comment
 Aap cab mein baithne se pehle number plate check karte ho? Sach batana: HAAN ya NAHI 👇
+
+## Channel description
+Khatra Box mein aapka swagat hai! 📦⚠️
+Riya aur Golu ke saath chhoti 3D kahaniyan, jahan ek chhoti galti bada khatra ban jaati hai. Har video mein ek sawaal: aap hote toh kya karte?
+Chhoti galti, bada khatra. Subscribe karo aur safe raho!
