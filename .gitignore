@@ -9,6 +9,9 @@
 !/project*/output/*thumbnail*.jpg
 !/project*/output/upload/*.jpg
 !/project/audio/vo/*.json
+!/projectcab/scripts/*.js
+!/projectcab/scripts/*.mjs
+!/projectcab/scripts/*.html
 !/project/renders/timeline.json
 !/projectpedal/assets/font/*.ttf
 !/projectpedal/assets/font/LICENSE_FONT
