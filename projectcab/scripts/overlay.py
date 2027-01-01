@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 30; F
 TL = json.load(open(HERE + '/tl.json')); CJ = json.load(open(HERE + '/cuts.json')); T = TL['T']; CUT = {c[0]: (c[1], c[2]) for c in CJ['cuts']}
 YEL, WHITE, INK, CREAM, RED, GREEN = '#FFC93C', '#FFFFFF', '#12131C', '#FFF4DC', '#E8312A', '#14964F'
 NAME = {'riya': ('Riya', '#52EBDD'), 'golu': ('Golu', '#8BF07A'), 'driver': ('Driver', '#FF7A66'), 'cop': ('112 Police', '#8FC2FF'), 'real': ('Phone', '#FFB98A')}
-SPLIT = {'06': [1], '09': [6], '11': [4], '14': [2], '17': [6]}                       # a new caption starts at these word numbers
+SPLIT = {'02': [3], '06': [1], '09': [6], '11': [4], '14': [2], '17': [6]}                       # a new caption starts at these word numbers
 font = lru_cache(None)(lambda s: ImageFont.truetype(FONT, s)); tw = lambda t, s: font(s).getlength(t)
 cl = lambda x, a=0., b=1.: max(a, min(b, x)); ease = lambda x: (lambda k: k * k * (3 - 2 * k))(cl(x)); back = lambda x: (lambda k: 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2)(cl(x))
 def soft(draw, pad=0, size=(W, 400), blur=9, k=.85, stroke=True):
@@ -97,7 +97,7 @@ def draw(im, t):
     if A2 <= t < CUT['lights'][0]: put(im, stamp(), W / 2 + 60, 790, 1 + 1.3 * (1 - ease((t - A2) / .11)), (t - A2) / .06)
     if t >= A3: put(im, share(), W / 2, 1380, back((t - A3) / .24), 1 - ease((t - T + .10) / .08))
     for n, c in enumerate(CAP):
-        if c['t0'] <= t < c['t1']: k = max(1, sum(1 for x in c['ts'] if t >= x - .03)); put(im, cap(n, k), W / 2, 1535 if sid in ('cop1', 'cop2') else 1420, 1 + .05 * (1 - ease((t - c['t0']) / .12)))
+        if c['t0'] <= t < c['t1']: k = max(1, sum(1 for x in c['ts'] if t >= x - .03)); put(im, cap(n, k), W / 2, {'cop1': 1535, 'cop2': 1535, 'app': 1585}.get(sid, 1420), 1 + .05 * (1 - ease((t - c['t0']) / .12)))
     return im
 if __name__ == '__main__':
     fr, out = sys.argv[1], sys.argv[2]; rd = lambda f: Image.open('%s/%05d.jpg' % (fr, f)).convert('RGB')
