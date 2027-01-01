@@ -27,6 +27,30 @@ If you record your own voice, just act them.
 | 18 | Riya | Kya? Toh phir hum kiski gaadi mein the? |
 | 19 | Golu | Didi, number dekho! |
 
+## One script for ElevenLabs (v3 or v4, one voice per speaker)
+
+Put each line in its own speaker box. Do not paste the names: they would be spoken.
+
+- **RIYA:** [surprised] [shouting] भैया! आपने गलत टर्न ले लिया!
+- **DRIVER:** [slowly] शॉर्टकट है मैडम... हाईवे पे जाम है।
+- **GOLU:** [nervous] दीदी, मैप पे तो कोई जाम नहीं है!
+- **GOLU:** [gasps] दीदी, गेट लॉक हो गया!
+- **RIYA:** [angry] भैया, गाड़ी रोकिए!
+- **DRIVER:** [slowly] [deep voice] यहाँ? [pause] यहाँ तो दूर दूर तक कोई नहीं है।
+- **GOLU:** [nervous] दीदी, कूद जाते हैं!
+- **RIYA:** [angry] नहीं गोलू! चलती गाड़ी से कभी नहीं!
+- **RIYA:** [nervous] [whispers] हेलो, एक सौ बारह? हम कैब में हैं। ड्राइवर गलत रास्ते ले जा रहा है!
+- **POLICE:** गाड़ी का नंबर बताइए मैम।
+- **GOLU:** [excited] ऐप में है दीदी! चार, पाँच, दो, सात!
+- **POLICE:** लोकेशन मिल गई। लाइन मत काटिए!
+- **DRIVER:** [deep voice] मैडम... किसको फ़ोन कर रही हो?
+- **RIYA:** [shouting] पुलिस को! वहाँ पेट्रोल पंप पे रोकिए। अभी!
+- **RIYA:** [shouting] गोलू, भाग!
+- **GOLU:** [breathless] बच गए दीदी!
+- **REAL DRIVER:** [warmly] हेलो मैडम? मैं आपका कैब ड्राइवर। दस मिनट से आपके गेट पे खड़ा हूँ।
+- **RIYA:** [gasps] क्या? [trembling voice] तो फिर हम किसकी गाड़ी में थे?
+- **GOLU:** [shouting] दीदी, नंबर देखो!
+
 ## 1. RIYA (girl, about 20, brave but scared) - file: riya.mp3
 
 - 01 [shocked, loud] भैया! आपने गलत टर्न ले लिया!
