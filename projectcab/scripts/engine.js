@@ -38,7 +38,7 @@ export function toon(c, o = {}) {
   return m;
 }
 const gtype = v => typeof v === 'number' ? 'float' : v.isVector2 ? 'vec2' : v.isVector3 || v.isColor ? 'vec3' : v.isVector4 ? 'vec4' : v.isTexture ? 'sampler2D' : 'float';
-export const glow = (c, k = 1, o = {}) => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), ...o }); return m; };
+export const glow = (c, k = 1, o = {}) => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), fog: false, ...o }); return m; };
 
 // ------------------------------------------------------------------ meshes
 let ID = 1;
@@ -84,7 +84,7 @@ export function plate(pts, d, mat, par, o = {}) { const sh = new THREE.Shape(pts
 export function rounded(pts, r, n = 6) { const out = [], N = pts.length; for (let i = 0; i < N; i++) { const p = pts[i], a = pts[(i + N - 1) % N], b = pts[(i + 1) % N], R = p[2] ?? r; const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), k = Math.min(R, la / 2.05, lb / 2.05); const A = [p[0] + (a[0] - p[0]) / la * k, p[1] + (a[1] - p[1]) / la * k], B = [p[0] + (b[0] - p[0]) / lb * k, p[1] + (b[1] - p[1]) / lb * k]; for (let j = 0; j <= n; j++) { const u = j / n, v = 1 - u; out.push([v * v * A[0] + 2 * u * v * p[0] + u * u * B[0], v * v * A[1] + 2 * u * v * p[1] + u * u * B[1]]); } } return out; }
 
 let haloT; function haloTex() { if (haloT) return haloT; const n = 128, d = new Uint8Array(n * n * 4); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const r = Math.hypot(x - 63.5, y - 63.5) / 63.5, a = clamp(1 - r), v = a * a * (.35 + .65 * a * a) * 255, q = (y * n + x) * 4; d[q] = d[q + 1] = d[q + 2] = v; d[q + 3] = 255; } haloT = new THREE.DataTexture(d, n, n); haloT.minFilter = haloT.magFilter = THREE.LinearFilter; haloT.needsUpdate = true; return haloT; }
-export function halo(c, size, par, p = [0, 0, 0], k = 1) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(c).multiplyScalar(k), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); m.scale.set(size, size, 1); m.position.set(...p); m.userData.ink = false; m.userData.base = new THREE.Color(c).multiplyScalar(k); if (par) par.add(m); return m; }
+export function halo(c, size, par, p = [0, 0, 0], k = 1) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), fog: false, color: new THREE.Color(c).multiplyScalar(k), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); m.scale.set(size, size, 1); m.position.set(...p); m.userData.ink = false; m.userData.base = new THREE.Color(c).multiplyScalar(k); if (par) par.add(m); return m; }
 /** texture drawn with a 2D canvas: draw(ctx, w, h, t) */
 export function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.redraw = (...a) => { x.save(); x.clearRect(0, 0, w, h); draw(x, w, h, ...a); x.restore(); t.needsUpdate = true; }; return t; }
 

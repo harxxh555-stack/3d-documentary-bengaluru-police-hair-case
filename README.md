@@ -24,7 +24,7 @@ Scripts, notes, titles and thumbnails for the 3dhub 3D documentary videos. The 3
 | `projectice` | Black ice |
 | `projectgeyser` | Geyser blast |
 | `projectsim` | WhatsApp SIM rule |
-| `projectcab` | Cab galat raaste pe (toon 3D, in progress) |
+| `projectcab` | Cab galat raaste pe mud gayi (toon 3D, 1:07) |
 
 In each folder, `scripts/` holds the code and `output/` holds the titles, captions and thumbnail.
 

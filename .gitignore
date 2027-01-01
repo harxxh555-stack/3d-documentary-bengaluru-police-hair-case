@@ -39,3 +39,6 @@ prev_*/
 # one-off sound downloaders (they read local session files)
 get_es.py
 dl.py
+# caption font of the cab video (Nunito, OFL)
+!/projectcab/assets/nunito-black.ttf
+!/projectcab/assets/nunito-OFL.txt
