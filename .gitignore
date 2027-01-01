@@ -12,6 +12,9 @@
 !/projectcab/scripts/*.js
 !/projectcab/scripts/*.mjs
 !/projectcab/scripts/*.html
+!/projectpaani/scripts/*.js
+!/projectpaani/scripts/*.mjs
+!/projectpaani/scripts/*.html
 !/project/renders/timeline.json
 !/projectpedal/assets/font/*.ttf
 !/projectpedal/assets/font/LICENSE_FONT

@@ -1,0 +1,23 @@
+# id, who, Devanagari for the voice, Roman for the caption (word for word)
+L = [
+('01','golu','चाचू! आगे पानी है!','Chachu! Aage paani hai!'),
+('02','chachu','अरे, इतना सा पानी है। निकल जाएगी!','Arre, itna sa paani hai. Nikal jayegi!'),
+('03','riya','चाचू, गाड़ी बंद हो गई!','Chachu, gaadi band ho gayi!'),
+('04','golu','दीदी, पानी अंदर आ रहा है!','Didi, paani andar aa raha hai!'),
+('05','chachu','दरवाज़ा नहीं खुल रहा!','Darwaza nahi khul raha!'),
+('06','riya','बाहर का पानी उसे दबा रहा है!','Bahar ka paani use daba raha hai!'),
+('07','golu','दीदी, एक सौ बारह पे कॉल करो!','Didi, 112 pe call karo!'),
+('08','riya','पहले बाहर, फिर कॉल! सीट बेल्ट खोलो!','Pehle bahar, phir call! Seat belt kholo!'),
+('09','riya','चाचू, शीशा नीचे! जल्दी!','Chachu, sheesha neeche! Jaldi!'),
+('10','chachu','बटन चल गया!','Button chal gaya!'),
+('11','riya','पहले गोलू! छत पे चढ़!','Pehle Golu! Chhat pe chadh!'),
+('12','golu','दीदी, हाथ दो!','Didi, haath do!'),
+('13','chachu','मेरी बेल्ट अटक गई!','Meri belt atak gayi!'),
+('14','riya','एक... दो... खींचो!','Ek... do... kheencho!'),
+('15','riya','हेलो, एक सौ बारह? अंडरपास में हमारी गाड़ी डूब गई!','Hello, 112? Underpass mein hamari gaadi doob gayi!'),
+('16','cop','छत पे ही रहिए। टीम निकल गई है!','Chhat pe hi rahiye. Team nikal gayi hai!'),
+('17','golu','बच गए चाचू!','Bach gaye Chachu!'),
+('18','golu','दीदी, एक और गाड़ी आ रही है!','Didi, ek aur gaadi aa rahi hai!'),
+('19','uncle','अरे, इतना सा पानी है। निकल जाएगी!','Arre, itna sa paani hai. Nikal jayegi!'),
+('20','riya','रुको!','Ruko!'),
+]
