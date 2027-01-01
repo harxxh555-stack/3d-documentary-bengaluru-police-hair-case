@@ -35,3 +35,30 @@ Aap cab mein baithne se pehle number plate check karte ho? Sach batana: HAAN ya 
 Khatra Box mein aapka swagat hai! 📦⚠️
 Riya aur Golu ke saath chhoti 3D kahaniyan, jahan ek chhoti galti bada khatra ban jaati hai. Har video mein ek sawaal: aap hote toh kya karte?
 Chhoti galti, bada khatra. Subscribe karo aur safe raho!
+
+## Instagram caption
+Cab galat raaste pe mud gayi aur gate lock ho gaya 😱
+Aap hote toh kya karte?
+
+A) Chalti gaadi se kood jaate
+B) 112 pe call karte
+
+Comment mein A ya B likho 👇
+End ka twist miss mat karna!
+
+Yeh reel usko bhejo jo bina number dekhe cab mein baithta hai 🚕
+
+Kaalpanik kahani, sirf safety ke liye. Voices: ElevenLabs
+#khatrabox #cabsafety #hindistory #3danimation #reelsindia
+
+## Facebook caption
+Raat 10:45. Riya aur Golu cab mein the, aur driver ne galat raasta le liya. 😰
+Riya ne 112 pe call kiya. Par asli khatra toh last mein pata chala...
+
+Cab mein baithne se pehle number plate app se zaroor milao. Apne ghar walon ke saath share karo 🙏
+
+Kaalpanik kahani, sirf safety ke liye. Voices: ElevenLabs
+#khatrabox #cabsafety #hindistory
+
+## WhatsApp status
+Cab mein baithne se pehle number plate dekhte ho? 🚕 Yeh video dekho, phir kabhi nahi bhoologe 😱
