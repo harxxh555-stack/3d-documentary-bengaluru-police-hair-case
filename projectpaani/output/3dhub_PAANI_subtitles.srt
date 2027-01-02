@@ -1,0 +1,111 @@
+1
+00:00:00,210 --> 00:00:02,210
+Golu: Chachu! Aage paani hai!
+
+2
+00:00:02,210 --> 00:00:04,010
+Chachu: Arre, itna sa paani hai.
+
+3
+00:00:04,010 --> 00:00:05,150
+Chachu: Nikal jayegi!
+
+4
+00:00:06,740 --> 00:00:08,960
+Riya: Chachu, gaadi band ho gayi!
+
+5
+00:00:09,143 --> 00:00:11,416
+Golu: Didi, paani andar aa raha hai!
+
+6
+00:00:11,987 --> 00:00:13,434
+Chachu: Darwaza nahi khul raha!
+
+7
+00:00:13,530 --> 00:00:15,526
+Riya: Bahar ka paani use daba raha hai!
+
+8
+00:00:15,650 --> 00:00:17,910
+Golu: Didi, 112 pe call karo!
+
+9
+00:00:17,910 --> 00:00:19,750
+Riya: Pehle bahar, phir call!
+
+10
+00:00:19,750 --> 00:00:21,330
+Riya: Seat belt kholo!
+
+11
+00:00:21,663 --> 00:00:23,583
+Riya: Chachu, sheesha neeche!
+
+12
+00:00:23,583 --> 00:00:24,763
+Riya: Jaldi!
+
+13
+00:00:25,643 --> 00:00:26,770
+Chachu: Button chal gaya!
+
+14
+00:00:26,910 --> 00:00:28,030
+Riya: Pehle Golu!
+
+15
+00:00:28,030 --> 00:00:29,610
+Riya: Chhat pe chadh!
+
+16
+00:00:30,487 --> 00:00:32,200
+Golu: Didi, haath do!
+
+17
+00:00:32,927 --> 00:00:34,600
+Chachu: Meri belt atak gayi!
+
+18
+00:00:35,407 --> 00:00:37,787
+Riya: Ek... do... kheencho!
+
+19
+00:00:39,520 --> 00:00:41,200
+Riya: Hello, 112?
+
+20
+00:00:41,200 --> 00:00:43,700
+Riya: Underpass mein hamari gaadi doob gayi!
+
+21
+00:00:43,763 --> 00:00:45,003
+112 Police: Chhat pe hi rahiye.
+
+22
+00:00:45,003 --> 00:00:46,543
+112 Police: Team nikal gayi hai!
+
+23
+00:00:46,967 --> 00:00:48,054
+Golu: Bach gaye Chachu!
+
+24
+00:00:48,920 --> 00:00:49,640
+Golu: Didi,
+
+25
+00:00:49,640 --> 00:00:51,380
+Golu: ek aur gaadi aa rahi hai!
+
+26
+00:00:51,610 --> 00:00:53,410
+Driver: Arre, itna sa paani hai.
+
+27
+00:00:53,410 --> 00:00:54,547
+Driver: Nikal jayegi!
+
+28
+00:00:54,547 --> 00:00:55,407
+Riya: Ruko!

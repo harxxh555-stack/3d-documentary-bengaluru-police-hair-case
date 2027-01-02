@@ -9,6 +9,15 @@
 !/project*/output/*thumbnail*.jpg
 !/project*/output/upload/*.jpg
 !/project/audio/vo/*.json
+!/projectcab/scripts/*.js
+!/projectcab/scripts/*.mjs
+!/projectcab/scripts/*.html
+!/projectpaani/scripts/*.js
+!/projectpaani/scripts/*.mjs
+!/projectpaani/scripts/*.html
+!/projectsadak/scripts/*.js
+!/projectsadak/scripts/*.mjs
+!/projectsadak/scripts/*.html
 !/project/renders/timeline.json
 !/projectpedal/assets/font/*.ttf
 !/projectpedal/assets/font/LICENSE_FONT
@@ -36,3 +45,6 @@ prev_*/
 # one-off sound downloaders (they read local session files)
 get_es.py
 dl.py
+# caption font of the cab video (Nunito, OFL)
+!/projectcab/assets/nunito-black.ttf
+!/projectcab/assets/nunito-OFL.txt

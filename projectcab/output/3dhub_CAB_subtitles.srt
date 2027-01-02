@@ -1,0 +1,99 @@
+1
+00:00:00,203 --> 00:00:02,583
+Riya: Bhaiya! Aapne galat turn le liya!
+
+2
+00:00:02,827 --> 00:00:04,467
+Driver: Shortcut hai madam.
+
+3
+00:00:04,467 --> 00:00:05,847
+Driver: Highway pe jaam hai.
+
+4
+00:00:06,023 --> 00:00:09,056
+Golu: Didi, map pe toh koi jaam nahi hai!
+
+5
+00:00:09,847 --> 00:00:11,720
+Golu: Didi, gate lock ho gaya!
+
+6
+00:00:11,813 --> 00:00:13,446
+Riya: Bhaiya, gaadi rokiye!
+
+7
+00:00:13,907 --> 00:00:15,127
+Driver: Yahan?
+
+8
+00:00:15,587 --> 00:00:17,967
+Driver: Yahan toh door door tak koi nahi hai.
+
+9
+00:00:18,280 --> 00:00:19,953
+Golu: Didi, kood jaate hain!
+
+10
+00:00:20,007 --> 00:00:22,707
+Riya: Nahi Golu! Chalti gaadi se kabhi nahi!
+
+11
+00:00:23,707 --> 00:00:26,774
+Riya: Hello, 112? Hum cab mein hain.
+
+12
+00:00:26,774 --> 00:00:29,487
+Riya: Driver galat raaste le ja raha hai!
+
+13
+00:00:29,647 --> 00:00:31,267
+112 Police: Gaadi ka number bataiye ma'am.
+
+14
+00:00:31,533 --> 00:00:32,733
+Golu: App mein hai didi!
+
+15
+00:00:32,733 --> 00:00:35,033
+Golu: 4, 5, 2, 7!
+
+16
+00:00:35,187 --> 00:00:37,343
+112 Police: Location mil gayi. Line mat kaatiye!
+
+17
+00:00:38,300 --> 00:00:40,680
+Driver: Madam, kisko phone kar rahi ho?
+
+18
+00:00:40,717 --> 00:00:41,570
+Riya: Police ko!
+
+19
+00:00:41,570 --> 00:00:44,217
+Riya: Wahan petrol pump pe rokiye. Abhi!
+
+20
+00:00:45,560 --> 00:00:47,340
+Riya: Golu, bhaag!
+
+21
+00:00:48,580 --> 00:00:49,733
+Golu: Bach gaye didi!
+
+22
+00:00:51,440 --> 00:00:54,060
+Phone: Hello madam? Main aapka cab driver.
+
+23
+00:00:54,320 --> 00:00:57,100
+Phone: Dus minute se aapke gate pe khada hoon.
+
+24
+00:00:57,340 --> 00:01:00,719
+Riya: Kya? Toh phir hum kiski gaadi mein the?
+
+25
+00:01:01,013 --> 00:01:03,006
+Golu: Didi, number dekho!

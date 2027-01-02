@@ -1,0 +1,22 @@
+# id, who, Devanagari for the voice, Roman for the caption (word for word), acting strength
+L = [
+('01','riya','भैया! आपने गलत टर्न ले लिया!','Bhaiya! Aapne galat turn le liya!',.75),
+('02','driver','शॉर्टकट है मैडम। हाईवे पे जाम है।','Shortcut hai madam. Highway pe jaam hai.',.4),
+('03','golu','दीदी, मैप पे तो कोई जाम नहीं है!','Didi, map pe toh koi jaam nahi hai!',.65),
+('04','golu','दीदी, गेट लॉक हो गया!','Didi, gate lock ho gaya!',.85),
+('05','riya','भैया, गाड़ी रोकिए!','Bhaiya, gaadi rokiye!',.85),
+('06','driver','यहाँ? यहाँ तो दूर दूर तक कोई नहीं है।','Yahan? Yahan toh door door tak koi nahi hai.',.4),
+('07','golu','दीदी, कूद जाते हैं!','Didi, kood jaate hain!',.85),
+('08','riya','नहीं गोलू! चलती गाड़ी से कभी नहीं!','Nahi Golu! Chalti gaadi se kabhi nahi!',.8),
+('09','riya','हेलो, एक सौ बारह? हम कैब में हैं। ड्राइवर गलत रास्ते ले जा रहा है!','Hello, 112? Hum cab mein hain. Driver galat raaste le ja raha hai!',.8),
+('10','cop','गाड़ी का नंबर बताइए मैम।','Gaadi ka number bataiye ma\'am.',.45),
+('11','golu','ऐप में है दीदी! चार, पाँच, दो, सात!','App mein hai didi! 4, 5, 2, 7!',.75),
+('12','cop','लोकेशन मिल गई। लाइन मत काटिए!','Location mil gayi. Line mat kaatiye!',.5),
+('13','driver','मैडम, किसको फ़ोन कर रही हो?','Madam, kisko phone kar rahi ho?',.45),
+('14','riya','पुलिस को! वहाँ पेट्रोल पंप पे रोकिए। अभी!','Police ko! Wahan petrol pump pe rokiye. Abhi!',.9),
+('15','riya','गोलू, भाग!','Golu, bhaag!',.95),
+('16','golu','बच गए दीदी!','Bach gaye didi!',.6),
+('17','real','हेलो मैडम? मैं आपका कैब ड्राइवर। दस मिनट से आपके गेट पे खड़ा हूँ।','Hello madam? Main aapka cab driver. Dus minute se aapke gate pe khada hoon.',.5),
+('18','riya','क्या? तो फिर हम किसकी गाड़ी में थे?','Kya? Toh phir hum kiski gaadi mein the?',.8),
+('19','golu','दीदी, नंबर देखो!','Didi, number dekho!',.85),
+]
