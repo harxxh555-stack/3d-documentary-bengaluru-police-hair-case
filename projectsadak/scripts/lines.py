@@ -1,0 +1,21 @@
+# id, who, Devanagari for the voice, Roman for the caption (word for word)
+L = [
+('01','golu','दीदी! सड़क पे कोई गिरा है!','Didi! Sadak pe koi gira hai!'),
+('02','riya','और सब वीडियो बना रहे हैं?','Aur sab video bana rahe hain?'),
+('03','chachu','चलो यहाँ से! बंटी इंतज़ार कर रहा है।','Chalo yahan se! Bunty intezaar kar raha hai.'),
+('04','chachu','और पुलिस हमें ही पकड़ लेगी!','Aur police humein hi pakad legi!'),
+('05','riya','नहीं चाचू! कानून मदद करने वाले के साथ है!','Nahi Chachu! Kanoon madad karne wale ke saath hai!'),
+('06','riya','चाचू, ट्रैफ़िक सँभालो! गोलू, एक सौ बारह लगा!','Chachu, traffic sambhalo! Golu, 112 laga!'),
+('07','golu','हेलो, एक सौ बारह? स्टेशन रोड पे एक्सीडेंट हुआ है!','Hello, 112? Station Road pe accident hua hai!'),
+('08','bhai','अरे, इसको उठाओ! हेलमेट उतारो!','Arre, isko uthao! Helmet utaro!'),
+('09','riya','रुको! गर्दन में चोट हो सकती है। हिलाना मत!','Ruko! Gardan mein chot ho sakti hai. Hilana mat!'),
+('10','golu','दीदी, खून निकल रहा है!','Didi, khoon nikal raha hai!'),
+('11','riya','कपड़ा दो!','Kapda do!'),
+('11b','riya','ऐसे ज़ोर से दबाओ!','Aise zor se dabao!'),
+('12','riya','भैया, हम यहीं हैं। एम्बुलेंस आ रही है।','Bhaiya, hum yahin hain. Ambulance aa rahi hai.'),
+('13','para','सही टाइम पे फ़ोन किया। अब ये बच जाएँगे!','Sahi time pe phone kiya. Ab ye bach jayenge!'),
+('14','chachu','बंटी को बता दूँ, हम लेट हो गए।','Bunty ko bata doon, hum late ho gaye.'),
+('15','golu','चाचू... फ़ोन तो यहाँ बज रहा है!','Chachu... phone toh yahan baj raha hai!'),
+('16','chachu','बंटी?','Bunty?'),
+('17','riya','सोचो चाचू... अगर हम नहीं रुकते?','Socho Chachu... agar hum nahi rukte?'),
+]

@@ -26,6 +26,7 @@ Scripts, notes, titles and thumbnails for the 3dhub 3D documentary videos. The 3
 | `projectsim` | WhatsApp SIM rule |
 | `projectcab` | Cab galat raaste pe mud gayi (toon 3D, 1:07) |
 | `projectpaani` | Gaadi paani mein doob rahi hai (toon 3D, 0:57) |
+| `projectsadak` | Sadak pe koi gira hai (toon 3D, 1:00) |
 
 In each folder, `scripts/` holds the code and `output/` holds the titles, captions and thumbnail.
 
